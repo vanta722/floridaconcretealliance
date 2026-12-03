@@ -777,8 +777,9 @@ footer.site a{font-weight:600}
 
       <div class="form-success" id="formSuccess" tabindex="-1" aria-live="polite">
         <div class="check" aria-hidden="true">✓</div>
-        <h3>Almost done — send it on Messenger</h3>
-        <p>Copy your message below, then tap the big button to open our Facebook Page. Tap Message there and paste it in — that&rsquo;s it.</p>
+        <h3>Almost done — send it</h3>
+        <p>Tap the button below and your estimate request opens as a text, ready to send. Prefer Messenger? Copy your message below instead.</p>
+        <a class="btn btn-accent" id="smsEstimate" href="sms:+19044180831" style="width:100%;margin:12px 0 4px">Text My Estimate Request</a>
         <dl id="summaryList"></dl>
         <div class="messenger-box">
           <label for="messengerText" style="font-weight:700;font-size:14px;color:var(--gold-light)">Your message — ready to copy</label>
@@ -791,7 +792,6 @@ footer.site a{font-weight:600}
         </div>
         <div class="hero-ctas" style="margin-top:18px">
           <a class="btn btn-light" href="tel:+19044180831">Call (904) 418-0831</a>
-          <a class="btn" href="sms:+19044180831" style="color:#fff;border-color:rgba(255,255,255,.5)">Text (904) 418-0831</a>
         </div>
         <button class="btn" type="button" id="formAgain" style="color:#fff;border-color:rgba(255,255,255,.5);margin-top:16px">Fill out another request</button>
       </div>
@@ -1172,6 +1172,8 @@ footer.site a{font-weight:600}
       var messengerMsg = 'Hi Florida Concrete Alliance, I would like a free estimate. My name is ' + name + '. I need a ' + service + (town ? ' in ' + town : '') + (size ? ', about ' + size : '') + '. My phone is ' + phone + '.' + (desc ? ' Details: ' + desc : '') + (file ? ' I have a photo of the spot I can share here too.' : '');
       var messengerText = document.getElementById('messengerText');
       if (messengerText) messengerText.value = messengerMsg;
+      var smsLink = document.getElementById('smsEstimate');
+      if (smsLink) smsLink.href = 'sms:+19044180831?&body=' + encodeURIComponent(messengerMsg);
       var copyStatus = document.getElementById('copyStatus');
       if (copyStatus) copyStatus.textContent = '';
       leadForm.style.display = 'none';

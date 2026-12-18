@@ -1,0 +1,23 @@
+# systemd unit for the estimate endpoint.
+# Install:
+#   sudo mkdir -p /opt/fca-estimate && sudo cp estimate_server.py /opt/fca-estimate/
+#   sudo cp fca-estimate.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now fca-estimate
+[Unit]
+Description=Florida Concrete Alliance estimate form endpoint
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/fca-estimate.env
+ExecStart=/usr/bin/python3 /opt/fca-estimate/estimate_server.py
+Restart=on-failure
+DynamicUser=yes
+StateDirectory=fca-estimate
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
